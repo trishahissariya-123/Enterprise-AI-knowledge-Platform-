@@ -1,0 +1,91 @@
+Enterprise AI Knowledge Platform:
+
+Think of it as an internal ChatGPT for a company.
+Ask questions about company policies
+Search thousands of documents
+Upload PDFs
+Chat with company knowledge
+Find HR information
+Get IT support
+Create tickets
+Search databases
+Summarize reports
+Translate documents
+Generate emails
+Escalate to humans
+Monitor usage
+
+
+
+
+ Architecture:
+
+
+                    Streamlit
+                          │
+                          ▼
+                 API Gateway (FastAPI)
+                          │
+             Authentication (JWT)
+                          │
+                          ▼
+                  LangGraph Supervisor
+                          │
+      ┌────────────┬──────────────┬─────────────┐
+      ▼            ▼              ▼             ▼
+ HR Agent     IT Agent      Search Agent   Analytics Agent
+      │            │              │             │
+      └────────────┴──────────────┴─────────────┘
+                          │
+                    Tool Layer
+      ┌───────────┬────────────┬─────────────┐
+      ▼           ▼            ▼             ▼
+ PostgreSQL   Redis Cache   Kafka      Vector Database
+      │                         │
+      ▼                         ▼
+ Business Data           Async Background Jobs
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ | Technology              | Why we're using it               |
+| ----------------------- | -------------------------------- |
+| FastAPI                 | Backend APIs                     |
+| PostgreSQL              | Users, chats, metadata           |
+| Redis                   | Caching, sessions, rate limiting |
+| Kafka                   | Background event processing      |
+| LangChain               | LLM abstraction                  |
+| LangGraph               | Multi-agent orchestration        |
+| FAISS → Qdrant/Pinecone | Vector search                    |
+| JWT                     | Authentication                   |
+| Docker                  | Packaging                        |
+| Docker Compose          | Local deployment                 |
+| Nginx                   | Reverse proxy                    |
+| Prometheus              | Metrics                          |
+| Grafana                 | Dashboards                       |
+| LangSmith               | AI traces                        |
+| GitHub Actions          | CI/CD                            |
+| Kubernetes (optional)   | Deployment at scale              |
+
+
+
+
+FastAPI = A Python framework that helps you build APIs, including REST APIs.
+
+REST API is a concept and FastAPI is a framework.
+
+
+Similarity in Rest API and Fast API:
+
+| Java              | Python                       |
+| ----------------- | ---------------------------- |
+| Spring Boot       | FastAPI                      |
+| `@RestController` | `@app.get()` / `@app.post()` |
+| `@RequestBody`    | Pydantic Model               |
+| Tomcat            | Uvicorn                      |
+| Jackson           | Pydantic                     |
