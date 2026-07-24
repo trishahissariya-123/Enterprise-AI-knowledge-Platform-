@@ -1,12 +1,22 @@
-venv/
+# Python
 __pycache__/
 *.pyc
+*.pyo
 
+# Virtual Environment
+venv/
+
+# Environment files
+backend/.env
 .env
 
-.idea/
+# IDE
 .vscode/
+.idea/
 
+# Logs
 *.log
 
-.pytest_cache/
+# OS files
+.DS_Store
+Thumbs.db

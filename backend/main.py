@@ -1,9 +1,13 @@
 from fastapi import FastAPI
-app=FastAPI(title="Enterprise AI knowledge platform",
-            version="1.0.0")
+from app.core.config import settings
+from app.api.v1.health import router as health_router
 
-@app.get("/")
-def home():
-   return {
-      "message": "Enterpise AI knowledge platform is running"
-   }
+app=FastAPI(title=settings.APP_NAME,
+            version= settings.APP_VERSION)
+
+
+app.include_router(
+   health_router,
+   prefix="/api/v1",
+   tags=["Health"]
+)

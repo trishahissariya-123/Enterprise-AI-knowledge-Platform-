@@ -89,3 +89,271 @@ Similarity in Rest API and Fast API:
 | `@RequestBody`    | Pydantic Model               |
 | Tomcat            | Uvicorn                      |
 | Jackson           | Pydantic                     |
+
+
+Properties of FastAPI:
+
+1.Very fast (built on ASGI)  [ Asynchronous Server Gateway Interface: It is a standard (interface/protocol) that defines how a Python web application communicates with a web server.]
+Client (Browser)
+       │
+       ▼
+Web Server (Uvicorn)
+       │
+   ASGI Interface
+       │
+       ▼
+FastAPI Application
+
+Uvicorn is an ASGI server.
+2.Easy to write
+3.Automatically generates API documentation
+4.Supports async programming
+Uses Python type hints
+
+Langgraph: LangGraph is a framework for building stateful, multi-step AI workflows.
+LangChain → connects LLMs, tools, prompts, vector databases.
+
+
+Functional requirements:
+✅ Login
+
+✅ Upload documents
+
+✅ Chat with documents
+
+✅ Search documents
+
+✅ HR questions
+
+✅ IT support
+
+✅ Create tickets
+
+✅ Email summaries
+
+✅ View chat history
+
+✅ Download citations
+
+
+Non functional requirements:
+Secure
+Fast
+Scalable
+Observable
+Fault tolerant
+Easy to maintain
+
+// User registration flow:
+
+Client
+   │
+   ▼
+FastAPI Router
+   │
+   ▼
+Pydantic Validation
+   │
+   ▼
+Auth Service
+   │
+   ├── Convert email to lowercase
+   ├── Check if email already exists
+   ├── Hash password
+   ├── Create User object
+   │
+   ▼
+User Repository
+   │
+   ├── INSERT INTO users ...
+   ├── COMMIT
+   └── REFRESH
+   │
+   ▼
+PostgreSQL
+   │
+   ▼
+Repository returns User
+   │
+   ▼
+Service returns User
+   │
+   ▼
+Router returns HTTP 201
+   │
+   ▼
+Client receives response
+
+
+
+Architechture of project:
+
+                           User
+                             │
+                             ▼
+                      FastAPI Gateway
+                             │
+                    JWT Authentication
+                             │
+                             ▼
+                     Rate Limiter (Redis)
+                             │
+                             ▼
+                     Prompt Cache (Redis)
+                             │
+                  Cache Hit? ───────► Return Response
+                             │
+                             ▼
+                  Semantic Cache (pgvector)
+                             │
+                  Cache Hit? ───────► Return Response
+                             │
+                             ▼
+                     Model Router
+         ┌─────────────┼─────────────┐
+         ▼             ▼             ▼
+      Ollama         Llama 3B      Llama 70B
+                             │
+                             ▼
+                      RAG Pipeline
+                             │
+                   Retrieve Documents
+                             │
+                             ▼
+                        Reranking
+                             │
+                             ▼
+                     Token Budgeting
+                             │
+                             ▼
+                  Context Compression
+                             │
+                             ▼
+                           LLM
+                             │
+                             ▼
+                   Store Cache + Metrics
+                             │
+                             ▼
+                        Return Answer
+						
+						
+						
+						
+						
+// Doument pipeline
+Upload PDF
+
+↓
+
+Kafka
+
+↓
+
+Document Worker
+
+↓
+
+Chunking
+
+↓
+
+Embeddings
+
+↓
+
+pgvector
+
+↓
+
+Invalidate Cache
+
+↓
+
+Done
+
+//RAG
+Question
+
+↓
+
+Embedding
+
+↓
+
+Vector Search
+
+↓
+
+Reranking
+
+↓
+
+Token Budget
+
+↓
+
+Compression
+
+↓
+
+LLM
+
+
+
+// Cache service architecture: 
+
+               FastAPI
+                  │
+                  ▼
+            CacheService
+                  │
+       ┌──────────┼──────────┐
+       │          │          │
+       ▼          ▼          ▼
+ Generate     Serialize    TTL
+ Cache Key      JSON      Decision
+       │
+       ▼
+          RedisClient
+               │
+               ▼
+             Redis
+			 
+
+// prompt caching:
+User
+
+↓
+
+Normalize Prompt
+
+↓
+
+Generate SHA-256 Key
+
+↓
+
+Redis
+
+↓
+
+Cache Hit?
+      │
+ ┌────┴─────┐
+ │          │
+Yes         No
+ │          │
+ ▼          ▼
+Return    Call LLM
+Cache        │
+             ▼
+        Save in Redis
+             │
+             ▼
+        Return Response
+
+		
+			 
+
+						
