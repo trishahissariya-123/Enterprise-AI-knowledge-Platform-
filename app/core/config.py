@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     REDIS_PORT: int
     REDIS_PASSWORD: str=""
     REDIS_DB:int
+    GROQ_API_KEY: str
+    GROQ_MODEL: str
     model_config=SettingsConfigDict(
          env_file="backend/.env"
     )

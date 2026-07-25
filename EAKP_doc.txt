@@ -353,7 +353,23 @@ Cache        │
              ▼
         Return Response
 
-		
+// Design patterns that are used:
+
+Provider design patterns
+Strategy design patterns
+Factory design patterns
+Outbox design patterns
+
+
+
+//Security:. AI Safety
+
+Prompt validation
+Rate limiting
+Input sanitization
+Toxicity checks (optional)
+Role-based permissions
+ 		
 			 
 
 						
