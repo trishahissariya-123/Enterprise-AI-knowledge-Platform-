@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     REDIS_DB:int
     GROQ_API_KEY: str
     GROQ_MODEL: str
+    HF_API_KEY:str
+    HF_MODEL:str
     model_config=SettingsConfigDict(
          env_file="backend/.env"
     )
