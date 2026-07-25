@@ -2,16 +2,19 @@ import logging
 from app.core.config import settings
 from redis import Redis
 from redis.connection import ConnectionPool
-from redis.exception import RedisError
+from redis.exceptions import RedisError
 logger= logging.getLogger(__name__)
 
 class RedisClient:
     def __init__(self):
-        self.pool=ConnectionPool(host=settings.REDIS_HOST,
-                       port=settings.REDIS_PORT,
-                       db=settings.REDIS_DB,
-                       password=settings.REDIS_PASSWORD, 
-                       decode_response=True)
+        self.pool = ConnectionPool(
+    host=settings.REDIS_HOST,
+    port=settings.REDIS_PORT,
+    db=settings.REDIS_DB,
+    password=settings.REDIS_PASSWORD,
+    decode_responses=True,
+    max_connections=20,
+)
         self.client=Redis(connection_pool=self.pool)
 
     def get(self,key:str):
@@ -25,7 +28,7 @@ class RedisClient:
      
     def set(self,key:str, value:str, ttl: int | None=None):
         try:     
-             self.client.set(key,value)
+             return self.client.set(name=key,value=value,ex=ttl,)
         except RedisError as e:
             logger.exception(f"Redis SET failed for key={key}: {e}")
             return False
@@ -47,7 +50,7 @@ class RedisClient:
      
     def ping(self):
         try:    
-            self.client.ping()     
+            return self.client.ping()     
         except RedisError as e:
             logger.exception(f"Redis PING failed: {e}")
             return False              

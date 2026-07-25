@@ -372,4 +372,23 @@ Role-based permissions
  		
 			 
 
+//Architecture for Sementic serach for Cache:
+
+Prompt
+
+↓
+
+Embedding
+
+↓
+
+Vector Similarity
+
+↓
+
+90% Similar?
+
+↓
+
+Return Cached Response
 						

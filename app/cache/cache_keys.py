@@ -6,6 +6,6 @@ def llm_prompt_key(prompt: str) -> str:
      """
     Generate Redis cache key for LLM prompt.
     """
-     normalize_prompt=normalize_prompt(prompt)
-     prompt_hash=hashlib.sha256(normalize_prompt.encode()).haxdigest()
+     normalized_prompt =normalize_prompt(prompt)
+     prompt_hash=hashlib.sha256(normalized_prompt.encode()).hexdigest()
      return f"llm:{prompt_hash}"

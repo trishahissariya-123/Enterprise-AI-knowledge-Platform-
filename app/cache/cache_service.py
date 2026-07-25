@@ -2,13 +2,14 @@ import json
 import logging
 from app.cache.cache_keys import llm_prompt_key
 from app.cache.redis_client import RedisClient
+from typing import Any
 
 logger=logging.getLogger(__name__)
 class CacheService:
     DEFAULT_TTL=3600
     def __init__(self, redis_client: RedisClient):
         self.redis_client=redis_client
-    def get( self, prompt: str):
+    def get( self, prompt: str)-> Any | None:
         key=llm_prompt_key(prompt)
         cached_data=self.redis_client.get(key)
         if cached_data is None:
@@ -16,7 +17,7 @@ class CacheService:
         try:
             return json.loads(cached_data)
         except json.JSONDecodeError:
-            logger.exception("faied to deserialized cached response")
+            logger.exception("Faied to deserialized cached response")
             return None
 
 
