@@ -5,6 +5,7 @@ from langchain_groq import ChatGroq
 
 from app.core.config import settings
 from app.llm.providers.base_provider import BaseProvider
+from app.core.exceptions import LLMProviderException
 
 logger = logging.getLogger(__name__)
 
@@ -22,6 +23,15 @@ class GroqProvider(BaseProvider):
             temperature=0.2,
         )
 
+    @property
+    def provider_name(self)-> str:
+        return "groq"
+
+    @property
+    def model_name(self)-> str:
+        return settings.GROQ_MODEL
+
+     
     def generate(
         self,
         prompt: str,
@@ -47,4 +57,4 @@ class GroqProvider(BaseProvider):
 
         except Exception:
             logger.exception("Groq Provider Failed")
-            raise
+            raise LLMProviderException()

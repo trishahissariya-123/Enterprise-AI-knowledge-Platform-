@@ -1,9 +1,18 @@
 from abc import ABC, abstractmethod
-class BaseProvider:
+class BaseProvider(ABC):
      """
     Abstract base class for all LLM providers.
     """
+     @property
+     @abstractmethod
+     def provider_name(self)-> str:
+         pass
 
+     @property
+     @abstractmethod
+     def model_name(self)-> str:
+         pass
+     
      @abstractmethod
      def generate(self, prompt: str, system_prompt: str | None = None) -> str:
         """

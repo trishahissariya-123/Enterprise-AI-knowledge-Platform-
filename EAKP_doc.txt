@@ -362,6 +362,34 @@ Outbox design patterns
 
 
 
+//RAG Architecture without langchain:
+
+                Upload PDF
+                     │
+                     ▼
+             Document Service
+                     │
+          Extract Text (PyMuPDF)
+                     │
+                     ▼
+              Chunking Service
+                     │
+                     ▼
+          Embedding Provider
+                     │
+                     ▼
+             Vector Database
+                     │
+                     ▼
+            Retriever Service
+                     │
+                     ▼
+             Context Builder
+                     │
+                     ▼
+               LLM Service 	
+
+
 //Security:. AI Safety
 
 Prompt validation
@@ -391,4 +419,9 @@ Vector Similarity
 ↓
 
 Return Cached Response
+			
+
+//Why didn't you use RetrievalQA?			
 						
+I wanted each responsibility to be independent. The parser extracts text, the chunker splits it, the embedding service generates vectors, and the vector store handles indexing and retrieval. LangChain is used only as an implementation detail where it provides value. This lets me replace LangChain, FAISS, or the embedding model without affecting the rest of the application."
+
