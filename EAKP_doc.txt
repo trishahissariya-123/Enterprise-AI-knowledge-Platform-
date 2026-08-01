@@ -425,3 +425,106 @@ Return Cached Response
 						
 I wanted each responsibility to be independent. The parser extracts text, the chunker splits it, the embedding service generates vectors, and the vector store handles indexing and retrieval. LangChain is used only as an implementation detail where it provides value. This lets me replace LangChain, FAISS, or the embedding model without affecting the rest of the application."
 
+// Document upload API:
+User uploads PDF
+        │
+        ▼
+FastAPI receives file
+        │
+        ▼
+DocumentService
+        │
+        ▼
+Parser
+        │
+        ▼
+Return extracted text
+
+
+
+//Why didn't you use LangChain's FAISS wrapper?"
+"I wanted explicit control over indexing, metadata mapping, provider abstraction, and future migration to managed vector databases like Pinecone or pgvector. Wrapping FAISS behind my own provider interface keeps the service layer independent of the underlying vector store.
+
+//We store metadata in postgreSQL so that we can perform queries and if we have to delete the data then we can de;ete the chunk data from Db
+
+// Architecture pf storing data embeddidngs in vectorstore(FAISS) and metadata in postgreSQL:
+
+Upload Request
+      │
+      ▼
+Create Document (PROCESSING) ✅
+      │
+      ▼
+Extract Text ✅
+      │
+      ▼
+Chunk Document ✅
+      │
+      ▼
+Generate Embeddings ✅
+      │
+      ▼
+Store in FAISS ✅
+      │
+      ▼
+Update Database
+(chunk_count, INDEXED) ✅ 
+
+
+
+// Document Management;  When we upload data in FAISS and postgreSQL, then we need to maintain metadata, where we can remove old metadat or update it, When we update it from postgreSQL
+then we hve to also update it from FAISS, below is the architecture
+
+Deleting a document should remove it from:
+
+✅ PostgreSQL
+✅ FAISS metadata
+✅ FAISS index (or mark for rebuild)
+✅ JSON metadata file
+
+
+
+                Client
+                   │
+        ┌──────────┴──────────┐
+        │                     │
+ GET /documents       DELETE /documents/{id}
+        │                     │
+        ▼                     ▼
+ DocumentService -------> DocumentRepository
+        │                     │
+        │                     ▼
+        │                PostgreSQL
+        │
+        ▼
+ VectorStoreService
+        │
+        ▼
+ FAISS + metadata.json
+ 
+ 
+ 
+                  // Deletion flow in postgreSQL and FAISS:
+ DELETE /documents/{id}
+        │
+        ▼
+PostgreSQL
+        │
+        ▼
+Find all VectorRecords
+where document_id == document.id
+        │
+        ▼
+Remove them
+        │
+        ▼
+Rebuild FAISS index
+        │
+        ▼
+Save metadata.json
+        │
+        ▼
+Delete PostgreSQL row
+
+
+
