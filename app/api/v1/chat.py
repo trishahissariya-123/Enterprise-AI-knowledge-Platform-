@@ -22,6 +22,7 @@ def chat( http_request: Request,
     )
          return llm_service.generate(
     request_id=http_request.state.request_id,
+    conversation_id=request.conversation_id,
     prompt=request.prompt,
 )
          

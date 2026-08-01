@@ -43,10 +43,17 @@ class LLMService:
                 history = conversation_service.get_messages(
     conversation_id
 )
-                conversation_prompt = conversation_prompt_builder.build(
-    messages=history,
-    current_question=prompt,
+                conversation_service.save_message(
+    conversation_id=conversation_id,
+    role="user",
+    content=prompt,
 )
+                conversation_prompt = conversation_prompt_builder.build(
+                    messages=history,
+                    current_question=prompt,
+                )
+
+    
                 results = retrieval_service.retrieve( question=conversation_prompt,)
 
                 sources = []
@@ -69,6 +76,11 @@ class LLMService:
                     final_prompt = prompt
 
                 response = self.provider.generate( prompt=final_prompt, system_prompt=system_prompt,)
+                conversation_service.save_message(
+    conversation_id=conversation_id,
+    role="assistant",
+    content=response,
+)
                 logger.info(
     "Request %s - Retrieved %s chunks",
     request_id,
